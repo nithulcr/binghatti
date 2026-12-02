@@ -52,10 +52,106 @@
 
     <main id="top">
       <section class="hero">
-        <div class="hero-bg"></div>
+        <div class="hero-bg">
+          <div class="hero-slider" aria-label="Project highlights">
+            <article
+              class="hero-slide is-active"
+              style="background-image: url(&quot;images/hero.png&quot;)"
+            >
+              <div class="hero-slide-caption">
+                <span class="hero-slide-kicker"
+                  >A District Designed By Inspiration</span
+                >
+                <h2>New Launch Project By Binghatti</h2>
+                <p>
+                  Dubai’s next district for the arts. where creativity, culture
+                  and contemporary living converge.
+                </p>
+              </div>
+            </article>
+            <article
+              class="hero-slide"
+              style="background-image: url(&quot;images/building.png&quot;)"
+            >
+              <div class="hero-slide-caption">
+                <span class="hero-slide-kicker">AED 525,000</span>
+                <h2>Studio Apartment</h2>
+                <p>
+                  370 Sq. Ft. | Starting Price | AED 75,000 Down Payment | AED
+                  2,500 Monthly Payment | Expected Handover — December 2028
+                </p>
+              </div>
+            </article>
+            <article
+              class="hero-slide"
+              style="background-image: url(&quot;images/hero-2.webp&quot;)"
+            >
+              <div class="hero-slide-caption">
+                <span class="hero-slide-kicker">AED 850,000</span>
+                <h2>One Bedroom</h2>
+                <p>
+                  756 Sq. Ft. | Starting Price | AED 125,000 Down Payment | AED
+                  4,250 Monthly Payment | Expected Handover — December 2028
+                </p>
+              </div>
+            </article>
+            <article
+              class="hero-slide"
+              style="background-image: url(&quot;images/hero3.webp&quot;)"
+            >
+              <div class="hero-slide-caption">
+                <span class="hero-slide-kicker">AED 1,300,000</span>
+                <h2>Two Bedroom</h2>
+                <p>
+                  1,240 Sq. Ft. | Starting Price | AED 125,000 Down Payment |
+                  AED 5,000 Monthly Payment | Expected Handover — December 2028
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="hero-slider-controls">
+            <div class="hero-slider-dots">
+              <button
+                class="hero-dot is-active"
+                type="button"
+                aria-label="Go to slide 1"
+              ></button>
+              <button
+                class="hero-dot"
+                type="button"
+                aria-label="Go to slide 2"
+              ></button>
+              <button
+                class="hero-dot"
+                type="button"
+                aria-label="Go to slide 3"
+              ></button>
+              <button
+                class="hero-dot"
+                type="button"
+                aria-label="Go to slide 4"
+              ></button>
+            </div>
+            <div class="hero-slider-arrows">
+              <button
+                class="hero-arrow hero-prev"
+                type="button"
+                aria-label="Previous slide"
+              >
+                ‹
+              </button>
+              <button
+                class="hero-arrow hero-next"
+                type="button"
+                aria-label="Next slide"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
         <div class="container">
           <div class="hero-content">
-            
             <div class="eyebrow">Where art meets home</div>
             <h1>The Arts<br />District<span>by Binghatti</span></h1>
             <div class="location-text">
@@ -82,10 +178,11 @@
                 />
               </svg>
 
-             Al Rowaiyah First, Dubai.
+              Al Rowaiyah First, Dubai.
             </div>
             <p class="hero-copy">
-              A vibrant community in Al Rowaiyah First, where creativity, culture and contemporary living converge.
+              A vibrant community in Al Rowaiyah First, where creativity,
+              culture and contemporary living converge.
             </p>
             <div class="hero-actions">
               <a class="btn btn-light" href="#enquire"
@@ -958,6 +1055,65 @@
           form.reset();
         });
       document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script>
+      // Hero background slider
+      (() => {
+        const slider = document.querySelector(".hero-slider");
+        if (!slider) return;
+        const slides = Array.from(slider.querySelectorAll(".hero-slide"));
+        const dots = Array.from(document.querySelectorAll(".hero-dot"));
+        const prevButton = document.querySelector(".hero-prev");
+        const nextButton = document.querySelector(".hero-next");
+        if (slides.length < 2) return;
+
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        let index = 0;
+        let timer = null;
+
+        function goTo(nextIndex) {
+          index = (nextIndex + slides.length) % slides.length;
+          slides.forEach((slide, i) =>
+            slide.classList.toggle("is-active", i === index),
+          );
+          dots.forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === index);
+            dot.setAttribute("aria-selected", String(i === index));
+          });
+        }
+
+        function stop() {
+          if (timer) clearInterval(timer);
+          timer = null;
+        }
+
+        function start() {
+          stop();
+          if (reduceMotion.matches) return;
+          timer = setInterval(() => goTo(index + 1), 5000);
+        }
+
+        nextButton?.addEventListener("click", () => {
+          goTo(index + 1);
+          start();
+        });
+        prevButton?.addEventListener("click", () => {
+          goTo(index - 1);
+          start();
+        });
+        dots.forEach((dot, i) =>
+          dot.addEventListener("click", () => {
+            goTo(i);
+            start();
+          }),
+        );
+
+        slider.parentElement.addEventListener("mouseenter", stop);
+        slider.parentElement.addEventListener("mouseleave", start);
+        start();
+      })();
     </script>
   </body>
 </html>

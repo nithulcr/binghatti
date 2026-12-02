@@ -527,7 +527,7 @@ button {
 }
 .payment-grid {
   display: grid;
-  grid-template-columns: 0.7fr 1.6fr;
+  grid-template-columns: 0.9fr 1.6fr;
   gap: 60px;
   align-items: center;
 }

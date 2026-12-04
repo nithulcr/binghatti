@@ -984,7 +984,7 @@ height: 55px;
 }
 .dev-mark small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.2em;
 }
 .developer p {
@@ -1292,6 +1292,12 @@ height: 55px;
   font-size: 24px;
 }
 @media (max-width: 950px) {
+ 
+
+.hero-slide-caption-price h2 {
+    font-size:  40px ;
+}
+
   .nav-links {
     gap: 14px;
   }
@@ -1302,11 +1308,9 @@ height: 55px;
     min-height: 590px;
   }
   .hero-bg {
-    left: 20%;
+    left: 0%;
   }
-  .hero-slide-caption {
-    display: none;
-  }
+
   .intro-grid {
     gap: 35px;
   }
@@ -1334,6 +1338,7 @@ height: 55px;
   }
 }
 @media (max-width: 700px) {
+  
   .container {
     width: min(100% - 32px, var(--max));
   }
@@ -1350,7 +1355,7 @@ height: 55px;
   .nav-links {
     display: none;
     position: absolute;
-    top: 66px;
+    top: 80px;
     left: 0;
     right: 0;
     background: #2b140d;
@@ -1366,7 +1371,7 @@ height: 55px;
   .nav-links a {
     padding: 12px 0;
     border-bottom: 1px solid #ffffff18;
-    font-size: 12px;
+    font-size: 16px;
   }
   .hero {
     min-height: 690px;
@@ -1380,9 +1385,7 @@ height: 55px;
       linear-gradient(90deg, rgba(35, 14, 7, 0.9), rgba(35, 14, 7, 0.35)),
       linear-gradient(0deg, rgba(35, 14, 7, 0.8), transparent 65%);
   }
-  .hero-slide-caption {
-    display: none;
-  }
+
   .hero-slider-controls {
     right: 16px;
     bottom: 158px;
@@ -1398,9 +1401,16 @@ height: 55px;
     font-size: 64px;
   }
 
-  .stats-wrap {
-    bottom: 0;
-  }
+.intro-grid {
+
+    padding-top: 20px;
+}
+.ov-dock-price{
+  display: none;
+}
+.sticky-cta .btn{
+  width: 100%;
+}
   .stats {
     grid-template-columns: 1fr 1fr;
   }
@@ -1525,8 +1535,8 @@ height: 55px;
     align-items: flex-start;
   }
   .dev-mark {
-    font-size: 19px;
     padding-right: 15px;
+    border:none;
   }
   .cta {
     padding: 55px 0;
@@ -1552,6 +1562,32 @@ height: 55px;
     font-size: 38px;
   }
 }
+@media (max-width: 520px) {
+      .distance-list {
+        grid-template-columns: 1fr;
+    }
+    .developer{
+      flex-direction: column;
+      gap: 5px;
+    }
+    .brand {
+
+    gap: 15px;
+}
+.brand img {
+
+    max-height: 50px;
+    max-width: 100px;
+}
+.hero-copy {
+
+    font-size: 16px;
+
+}
+.hero-actions .play-link{
+  display: none;
+}
+  }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

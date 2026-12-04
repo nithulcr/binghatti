@@ -276,15 +276,16 @@ button {
     linear-gradient(0deg, rgba(29, 12, 6, 0.7), transparent 42%);
 }
 .hero-slide-caption {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  right: clamp(28px, 5vw, 90px);
-  transform: translateY(-50%);
-  max-width: 550px;
-  text-align: right;
-  color: #fff;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+
+
+   position: absolute;
+    z-index: 2;
+    top: 45%;
+    right:max(calc((100vw - 1400px) / 2 + 30px));
+    transform: translateY(-50%);
+    max-width: 550px;
+    text-align: right;
+    color: #fff;
 }
 .hero-slide-caption p{
   max-width: 400px;
@@ -383,7 +384,7 @@ display: flex;
 .hero-slider-controls {
   position: absolute;
   z-index: 3;
-  right: clamp(28px, 5vw, 90px);
+ right: max(calc((100vw - 1400px) / 2 + 15px));
   bottom: clamp(70px, 10vh, 110px);
   display: flex;
   align-items: center;
@@ -451,7 +452,7 @@ display: flex;
     400 clamp(58px, 7vw, 94px)/0.91 "Playfair Display",
     serif;
   letter-spacing: -0.055em;
-  margin: 22px 0 18px;
+  margin: 14px 0 18px;
 }
 .hero h1 span {
   display: block;
@@ -1598,6 +1599,9 @@ height: 55px;
   }
 }
 @media (max-width: 520px) {
+  .hero-slide-caption p{
+    margin-left: 0px;
+  }
   .hero-slide-kicker {
 
     font-size: 13px;

@@ -313,6 +313,10 @@ button {
   letter-spacing: -0.03em;
   margin: 8px 0 16px 0;
 }
+.hero-slide-caption h2 span{
+  font: 400 clamp(30px, 5vw, 55px)/1.05 "Playfair Display", serif;
+
+}
 .hero-slide-caption-price{
   display: inline-flex;
   align-items: center;

@@ -320,12 +320,12 @@ button {
 .hero-slide-caption-price{
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 14px;
   text-transform: uppercase;
   background: #f0d5b8;
   color: var(--ink);
-  padding: 2px 20px;
+  padding: 2px 18px;
 }
 .hero-slide-caption-price h5{
   max-width: 80px;
@@ -495,7 +495,7 @@ display: flex;
 .stats-wrap {
   position: absolute;
   z-index: 3;
-  bottom: -50px;
+  bottom: -60px;
   left: 0;
   width: 100%;
 }
@@ -1291,7 +1291,44 @@ height: 55px;
   height: 42px;
   font-size: 24px;
 }
+@media (max-width: 1200px) {
+    .menu-toggle {
+    display: block;
+  }
+  .nav-cta {
+    display: none;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: #2b140d;
+    padding: 18px 24px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-top: 1px solid #ffffff20;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff18;
+    font-size: 16px;
+  }
+    .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 950px) {
+  
   .hero-slide-caption-price h2 {
     font-size: 40px;
   }
@@ -1358,14 +1395,16 @@ height: 55px;
   .stat strong {
     font-size: 18px;
   }
+  
+  
 }
 @media (max-width: 700px) {
     .hero-slide-caption-price h2 {
-    font-size: 30px;
+    font-size: 32px;
     margin: 0px;
   }
   .hero-slide-caption-price h5 {
-    font-size: 14px;
+    font-size: 12px;
     margin:20px 0;
 
 }
@@ -1376,33 +1415,7 @@ height: 55px;
     height: 80px;
   }
 
-  .menu-toggle {
-    display: block;
-  }
-  .nav-cta {
-    display: none;
-  }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: #2b140d;
-    padding: 18px 24px 24px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    border-top: 1px solid #ffffff20;
-  }
-  .nav-links.open {
-    display: flex;
-  }
-  .nav-links a {
-    padding: 12px 0;
-    border-bottom: 1px solid #ffffff18;
-    font-size: 16px;
-  }
+
   .hero {
     min-height: auto;
   }
@@ -1418,12 +1431,10 @@ height: 55px;
 
   .hero-slider-controls {
     right: 16px;
-    bottom: 28px;
+    bottom: 45px;
     gap: 14px;
   }
-  .hero-slider-arrows {
-    display: none;
-  }
+
   .hero-content {
     padding: 48px 24px 10px 24px;
   }
@@ -1511,8 +1522,8 @@ height: 55px;
     height: 155px;
   }
   .amenity-card h3 {
-    font-size: 16px;
-    left: 12px;
+    font-size: 15px;
+   inset-inline: 10px;
   }
   .payment {
     padding: 65px 0;
@@ -1581,13 +1592,7 @@ height: 55px;
   .form-message {
     grid-column: auto;
   }
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .footer-links {
-    flex-wrap: wrap;
-  }
+
   .section-title {
     font-size: 38px;
   }
@@ -1639,7 +1644,7 @@ height: 55px;
 }
 .hero-slide-caption-bottom {
 
-    gap: 14px;
+
 
     padding: 14px;
 
